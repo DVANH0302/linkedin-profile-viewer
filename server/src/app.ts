@@ -1,4 +1,8 @@
+import path from "node:path";
 import express from "express";
+
+// The built React app, created by "npm run build".
+const clientFolder = path.join(import.meta.dirname, "../../client/dist");
 
 // Creates the app without starting it, so tests can use it directly.
 export function createApp() {
@@ -7,6 +11,8 @@ export function createApp() {
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok" });
   });
+
+  app.use(express.static(clientFolder));
 
   return app;
 }
