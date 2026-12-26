@@ -68,6 +68,7 @@ Missing text is `null`. A missing list is `[]`.
 | Invalid URL | 400 | `INVALID_URL` | Please enter a LinkedIn profile URL, like linkedin.com/in/name. |
 | Profile not found | 404 | `NOT_FOUND` | We couldn't find this profile. |
 | Too many requests from one visitor | 429 | `RATE_LIMITED` | Too many searches. Try again in a few minutes. |
+| A bug in our server | 500 | `INTERNAL_ERROR` | Something went wrong. Please try again. |
 | HarvestAPI failed | 502 | `SOURCE_ERROR` | The data source has a problem. Try again later. |
 | Daily limit or quota reached | 503 | `LIMIT_REACHED` | The demo has reached its limit. Try again later. |
 | No answer within 60 seconds | 504 | `TIMEOUT` | This is taking too long. Please try again. |
@@ -139,7 +140,7 @@ HarvestAPI is always faked, so no key is needed.
 - [x] 3. First deployment to Render
 - [x] 4. URL validation
 - [x] 5. HarvestAPI call and conversion to `Profile`
-- [ ] 6. `/api/profile` route with errors
+- [x] 6. `/api/profile` route with errors
 - [ ] 7. Cache and limits
 - [ ] 8. URL form with loading and error states
 - [ ] 9. Profile page
