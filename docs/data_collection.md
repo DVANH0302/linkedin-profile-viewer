@@ -114,14 +114,14 @@ The `APIFY_TOKEN` identifies us as an Apify customer. Unlike the official API's 
 
 ## Sample code
 
-Each option except People Data Labs, which we could not access, has one small function in [`spike/`](spike/). The rejected options print the raw response. HarvestAPI's response is reduced to the fields the app needs.
+Each option except People Data Labs, which we could not access, has one small function in [`spike/`](../spike/). The rejected options print the raw response. HarvestAPI's response is reduced to the fields the app needs.
 
 | Option | File |
 |---|---|
-| Official LinkedIn API | [`spike/official.ts`](spike/official.ts) |
-| Our own scraper | [`spike/scraper.ts`](spike/scraper.ts) |
-| Bright Data | [`spike/brightdata.ts`](spike/brightdata.ts) |
-| Apify + HarvestAPI | [`spike/harvestapi.ts`](spike/harvestapi.ts) |
+| Official LinkedIn API | [`spike/official.ts`](../spike/official.ts) |
+| Our own scraper | [`spike/scraper.ts`](../spike/scraper.ts) |
+| Bright Data | [`spike/brightdata.ts`](../spike/brightdata.ts) |
+| Apify + HarvestAPI | [`spike/harvestapi.ts`](../spike/harvestapi.ts) |
 
 Put the keys in `.env` (see `.env.example`), then run one with a profile URL:
 
