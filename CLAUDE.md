@@ -5,7 +5,8 @@ LinkedIn profile viewer: the user pastes a LinkedIn profile URL and sees that pe
 This is a take-home project. The owner must be able to explain and change every line in a live interview, so **simple code matters more than clever code**.
 
 - `spec.md`: what we build. Read it before starting a task.
-- `data_collection.md`: why we chose HarvestAPI.
+- `docs/data_collection.md`: why we chose HarvestAPI.
+- `docs/deploy-config.md`: how the app is hosted on Render.
 
 ## Stack
 

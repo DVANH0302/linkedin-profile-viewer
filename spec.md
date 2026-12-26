@@ -136,7 +136,7 @@ HarvestAPI is always faked, so no key is needed.
 
 - [x] 1. Create the project: client, server, lint, typecheck, test setup
 - [x] 2. GitHub repo, CI and branch protection
-- [ ] 3. First deployment to Render
+- [x] 3. First deployment to Render
 - [ ] 4. URL validation
 - [ ] 5. HarvestAPI call and conversion to `Profile`
 - [ ] 6. `/api/profile` route with errors
