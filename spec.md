@@ -134,7 +134,7 @@ HarvestAPI is always faked, so no key is needed.
 
 ## 8. Tasks
 
-- [ ] 1. Create the project: client, server, lint, typecheck, test setup
+- [x] 1. Create the project: client, server, lint, typecheck, test setup
 - [ ] 2. GitHub repo, CI and branch protection
 - [ ] 3. First deployment to Render
 - [ ] 4. URL validation
