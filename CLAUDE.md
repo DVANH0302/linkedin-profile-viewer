@@ -92,7 +92,8 @@ client/src/
 - The owner is mostly new to React, Express and TypeScript. Use basic features and explain any new idea.
 - Small functions, clear names, and no abstraction until it is needed twice.
 - Avoid `any`, except where raw HarvestAPI data comes in.
-- Comments explain why, not what.
+- Comments explain why, not what. For a function with several steps, number them: `// Step 1: ...`.
+- Each test file starts with one short comment showing its main flow: input -> what runs -> expected result.
 - Ask before adding a package. Add only the shadcn/ui components we use.
 
 ## Data source rules
