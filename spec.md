@@ -138,7 +138,7 @@ HarvestAPI is always faked, so no key is needed.
 - [x] 2. GitHub repo, CI and branch protection
 - [x] 3. First deployment to Render
 - [x] 4. URL validation
-- [ ] 5. HarvestAPI call and conversion to `Profile`
+- [x] 5. HarvestAPI call and conversion to `Profile`
 - [ ] 6. `/api/profile` route with errors
 - [ ] 7. Cache and limits
 - [ ] 8. URL form with loading and error states
