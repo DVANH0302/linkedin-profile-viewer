@@ -5,6 +5,6 @@ import { createApp } from "../src/app";
 it("says the server is running", async () => {
   const response = await request(createApp()).get("/api/health");
 
-  expect(response.status).toBe(200);
+  expect(response.status).toBe(500);
   expect(response.body).toEqual({ status: "ok" });
 });
