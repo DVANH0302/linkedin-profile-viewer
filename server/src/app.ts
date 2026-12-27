@@ -10,6 +10,9 @@ const clientFolder = path.join(import.meta.dirname, "../../client/dist");
 export function createApp() {
   const app = express();
 
+  // On Render, requests pass through a proxy. This reads the visitor's real IP.
+  app.set("trust proxy", 1);
+
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok" });
   });

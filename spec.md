@@ -13,8 +13,8 @@ The user pastes a LinkedIn profile URL and sees that person's profile on a clear
 ```
 Browser                     Express                          Apify
   |  GET /api/profile?url=…   |                                |
-  |-------------------------->| 1. URL valid?   no → 400       |
-  |                           | 2. Rate limit?  over → 429     |
+  |-------------------------->| 1. Rate limit?  over → 429     |
+  |                           | 2. URL valid?   no → 400       |
   |                           | 3. In cache?    yes → return   |
   |                           | 4. Daily limit? over → 503     |
   |                           | 5. Fetch profile ------------->|
@@ -95,8 +95,8 @@ Details from HarvestAPI are written to the server log and never sent to the brow
 | Rule | Value |
 |---|---|
 | Cache | 24 hours, successful profiles only |
-| Visitor limit | 10 requests per 15 minutes |
-| Daily limit for the whole app | 20 HarvestAPI calls |
+| Visitor limit | 10 requests per 15 minutes, by IP address. Invalid links count too. Change with `VISITOR_LIMIT` and `VISITOR_WINDOW_MINUTES` |
+| Daily limit for the whole app | 20 HarvestAPI calls, shared by everyone. Cached profiles do not count. Change with `DAILY_LIMIT` |
 
 All three are in memory, so they reset when the server restarts or sleeps.
 
@@ -141,7 +141,7 @@ HarvestAPI is always faked, so no key is needed.
 - [x] 4. URL validation
 - [x] 5. HarvestAPI call and conversion to `Profile`
 - [x] 6. `/api/profile` route with errors
-- [ ] 7. Cache and limits
+- [x] 7. Cache and limits
 - [ ] 8. URL form with loading and error states
 - [ ] 9. Profile page
 - [ ] 10. Download JSON
