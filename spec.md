@@ -116,6 +116,7 @@ Empty ----------> Loading ---------------> Profile
 - **Order:** header (photo, name, headline, location), about, experience, education, skills.
 - **Loading:** skeleton with the text "Loading profile. This can take a few seconds."
 - **No answer from our server:** "We couldn't reach the server. Check your connection and try again."
+- **Style:** white page with bordered cards, blue as the only accent colour, experience and education as a timeline.
 - **Missing photo:** show initials.
 - **Empty section:** hide it.
 - **Export:** a "Download JSON" button on the profile. The browser makes the file from the data it already has, so it does not call our API.
