@@ -13,8 +13,8 @@ The user pastes a LinkedIn profile URL and sees that person's profile on a clear
 ```
 Browser                     Express                          Apify
   |  GET /api/profile?url=…   |                                |
-  |-------------------------->| 1. URL valid?   no → 400       |
-  |                           | 2. Rate limit?  over → 429     |
+  |-------------------------->| 1. Rate limit?  over → 429     |
+  |                           | 2. URL valid?   no → 400       |
   |                           | 3. In cache?    yes → return   |
   |                           | 4. Daily limit? over → 503     |
   |                           | 5. Fetch profile ------------->|
@@ -68,6 +68,7 @@ Missing text is `null`. A missing list is `[]`.
 | Invalid URL | 400 | `INVALID_URL` | Please enter a LinkedIn profile URL, like linkedin.com/in/name. |
 | Profile not found | 404 | `NOT_FOUND` | We couldn't find this profile. |
 | Too many requests from one visitor | 429 | `RATE_LIMITED` | Too many searches. Try again in a few minutes. |
+| A bug in our server | 500 | `INTERNAL_ERROR` | Something went wrong. Please try again. |
 | HarvestAPI failed | 502 | `SOURCE_ERROR` | The data source has a problem. Try again later. |
 | Daily limit or quota reached | 503 | `LIMIT_REACHED` | The demo has reached its limit. Try again later. |
 | No answer within 60 seconds | 504 | `TIMEOUT` | This is taking too long. Please try again. |
@@ -94,8 +95,8 @@ Details from HarvestAPI are written to the server log and never sent to the brow
 | Rule | Value |
 |---|---|
 | Cache | 24 hours, successful profiles only |
-| Visitor limit | 10 requests per 15 minutes |
-| Daily limit for the whole app | 20 HarvestAPI calls |
+| Visitor limit | 10 requests per 15 minutes, by IP address. Invalid links count too. Change with `VISITOR_LIMIT` and `VISITOR_WINDOW_MINUTES` |
+| Daily limit for the whole app | 20 HarvestAPI calls, shared by everyone. Cached profiles do not count. Change with `DAILY_LIMIT` |
 
 All three are in memory, so they reset when the server restarts or sleeps.
 
@@ -139,8 +140,8 @@ HarvestAPI is always faked, so no key is needed.
 - [x] 3. First deployment to Render
 - [x] 4. URL validation
 - [x] 5. HarvestAPI call and conversion to `Profile`
-- [ ] 6. `/api/profile` route with errors
-- [ ] 7. Cache and limits
+- [x] 6. `/api/profile` route with errors
+- [x] 7. Cache and limits
 - [ ] 8. URL form with loading and error states
 - [ ] 9. Profile page
 - [ ] 10. Download JSON

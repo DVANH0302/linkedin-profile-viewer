@@ -48,6 +48,7 @@ Any error -> error middleware -> JSON error response
 server/src/
   index.ts                             start the server
   app.ts                               create the Express app (tests use this)
+  config.ts                            limits read from environment variables
   routes/profile.routes.ts             connect the URL path to the controller
   middleware/rateLimit.ts
   middleware/errorHandler.ts           the only place that sends error responses

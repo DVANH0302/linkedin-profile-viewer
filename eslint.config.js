@@ -8,6 +8,12 @@ export default tseslint.config(
   js.configs.recommended,
   tseslint.configs.recommended,
   {
+    rules: {
+      // A leading underscore means "not used on purpose".
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+    },
+  },
+  {
     files: ["client/**/*.{ts,tsx}"],
     ...reactHooks.configs.flat.recommended,
   },
