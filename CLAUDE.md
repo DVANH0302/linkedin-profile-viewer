@@ -80,7 +80,7 @@ client/src/
   App.tsx
   hooks/useProfile.ts
   api/profile.ts                       the only file that uses fetch
-  components/                          ProfileForm, ProfileHeader, Experience, Education, Skills
+  components/                          ProfileForm, ProfileSkeleton, ProfileHeader, Experience, Education, Skills
   components/ui/                       shadcn/ui components
   types.ts                             Profile, same as the server's
 ```
