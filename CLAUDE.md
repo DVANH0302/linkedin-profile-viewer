@@ -80,8 +80,10 @@ client/src/
   App.tsx
   hooks/useProfile.ts
   api/profile.ts                       the only file that uses fetch
-  components/                          ProfileForm, ProfileSkeleton, ProfileHeader, Experience, Education, Skills
+  components/                          ProfileForm, ProfileSkeleton, ProfileView, ProfileHeader, Section, About, Experience, Education, Skills
   components/ui/                       shadcn/ui components
+  utils/formatDates.ts                 "Jan 2022 – Present"
+  utils/downloadProfile.ts             save the profile as a JSON file
   types.ts                             Profile, same as the server's
 ```
 

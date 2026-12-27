@@ -1,5 +1,6 @@
 import { ProfileForm } from "./components/ProfileForm";
 import { ProfileSkeleton } from "./components/ProfileSkeleton";
+import { ProfileView } from "./components/ProfileView";
 import { Alert, AlertDescription } from "./components/ui/alert";
 import { useProfile } from "./hooks/useProfile";
 
@@ -17,8 +18,7 @@ export function App() {
           <AlertDescription>{state.message}</AlertDescription>
         </Alert>
       )}
-      {/* Task 9 replaces this with the full profile. */}
-      {state.status === "success" && <h2 className="text-xl font-bold">{state.profile.name}</h2>}
+      {state.status === "success" && <ProfileView profile={state.profile} />}
     </main>
   );
 }
