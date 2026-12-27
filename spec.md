@@ -128,10 +128,11 @@ HarvestAPI is always faked, so no key is needed.
 
 - **Unit:** URL validation, converting HarvestAPI data to `Profile`, cache expiry.
 - **Integration:** `GET /api/profile` for success, invalid URL, not found, source error, timeout, both limits, and the same URL twice calling HarvestAPI once.
+- **Browser (Playwright):** a search that shows a profile, an invalid URL, and no sideways scrolling on a phone. The profile is faked in the browser.
 
 ## 7. CI/CD
 
-- **CI:** GitHub Actions runs install, lint, typecheck, unit tests and integration tests on every push and pull request. A failing check blocks merging to `main`.
+- **CI:** GitHub Actions runs install, lint, typecheck, unit tests, integration tests, build and browser tests on every push and pull request. A failing check blocks merging to `main`.
 - **CD:** Render deploys `main` automatically after the checks pass.
 - `APIFY_TOKEN` is set in Render's settings, never in the repo.
 

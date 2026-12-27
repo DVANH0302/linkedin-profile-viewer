@@ -6,3 +6,7 @@ dist/
 # Raw API responses contain real people's data
 spike/output/
 .claude/settings.local.json
+
+# Playwright output
+test-results
+playwright-report

@@ -38,6 +38,7 @@ You need Node.js 22.13 or newer and a free [Apify](https://console.apify.com) ac
 | Command | What it does |
 |---|---|
 | `npm test` | Unit and integration tests. No keys needed |
+| `npm run test:e2e` | Browser tests. Run `npx playwright install chromium` once before |
 | `npm run lint` | Check the code with ESLint |
 | `npm run typecheck` | Check the TypeScript types |
 | `npm run build` | Build the client for production |
@@ -96,14 +97,14 @@ The API responses and error codes are in [spec.md](spec.md).
 
 - **Unit tests:** URL validation, converting HarvestAPI's data, cache expiry.
 - **Integration tests:** the full API flow from URL to profile, every error, both limits and the cache. HarvestAPI is always faked.
-- **CI:** GitHub Actions runs install, lint, typecheck, tests and build on every push and pull request. A failing check blocks merging to `main`.
+- **Browser tests:** Playwright searches for a profile in a real browser, tries an invalid URL and checks a phone-size screen. The profile is faked.
+- **CI:** GitHub Actions runs install, lint, typecheck, build and all tests on every push and pull request. A failing check blocks merging to `main`.
 - **CD:** merging to `main` deploys to Render after the checks pass. Settings are in [docs/deploy-config.md](docs/deploy-config.md).
 
 ## What I would do next
 
 - Keep the cache and limits in Redis, so they survive a restart
 - Add a second data source, in case HarvestAPI stops working
-- Add a browser test for the main flow
 - Compare two profiles side by side
 - Show company logos
 
