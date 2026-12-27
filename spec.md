@@ -115,9 +115,10 @@ Empty ----------> Loading ---------------> Profile
 
 - **Order:** header (photo, name, headline, location), about, experience, education, skills.
 - **Loading:** skeleton with the text "Loading profile. This can take a few seconds."
+- **No answer from our server:** "We couldn't reach the server. Check your connection and try again."
 - **Missing photo:** show initials.
 - **Empty section:** hide it.
-- **Export:** a "Download JSON" button on the profile.
+- **Export:** a "Download JSON" button on the profile. The browser makes the file from the data it already has, so it does not call our API.
 - **Layout:** readable on a phone (360px) and a desktop, with no sideways scrolling.
 
 ## 6. Tests
@@ -142,9 +143,9 @@ HarvestAPI is always faked, so no key is needed.
 - [x] 5. HarvestAPI call and conversion to `Profile`
 - [x] 6. `/api/profile` route with errors
 - [x] 7. Cache and limits
-- [ ] 8. URL form with loading and error states
-- [ ] 9. Profile page
-- [ ] 10. Download JSON
+- [x] 8. URL form with loading and error states
+- [x] 9. Profile page
+- [x] 10. Download JSON
 - [ ] 11. README, `AI_USAGE.md`, final check on phone and desktop
 - [ ] 12. Video and submission
 
