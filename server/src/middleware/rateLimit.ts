@@ -1,4 +1,5 @@
-import { rateLimit } from "express-rate-limit";
+import type { Request } from "express";
+import { ipKeyGenerator, rateLimit } from "express-rate-limit";
 import { VISITOR_LIMIT, VISITOR_WINDOW_MINUTES } from "../config";
 import { AppError } from "../errors";
 
@@ -6,9 +7,19 @@ import { AppError } from "../errors";
 export const visitorLimit = rateLimit({
   windowMs: VISITOR_WINDOW_MINUTES * 60 * 1000, // The library wants milliseconds.
   limit: VISITOR_LIMIT,
+  keyGenerator: getVisitorKey, // Requests with the same key share one counter.
   standardHeaders: true, // Tells the browser how many requests are left.
   legacyHeaders: false,
   handler: (_req, _res, next) => {
     next(new AppError(429, "RATE_LIMITED", "Too many searches. Try again in a few minutes."));
   },
 });
+
+function getVisitorKey(req: Request) {
+  // Render is behind Cloudflare, which puts the visitor's IP in this header.
+  // On our own computer there is no Cloudflare, so we use the connection's IP.
+  const ip = req.get("CF-Connecting-IP") ?? req.ip ?? "";
+
+  // One person can have many IPv6 addresses. This groups them together.
+  return ipKeyGenerator(ip);
+}

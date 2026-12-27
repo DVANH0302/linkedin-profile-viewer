@@ -95,7 +95,7 @@ Details from HarvestAPI are written to the server log and never sent to the brow
 | Rule | Value |
 |---|---|
 | Cache | 24 hours, successful profiles only |
-| Visitor limit | 10 requests per 15 minutes, by IP address. Invalid links count too. Change with `VISITOR_LIMIT` and `VISITOR_WINDOW_MINUTES` |
+| Visitor limit | 10 requests per 15 minutes, by IP address (from Cloudflare's `CF-Connecting-IP` header). Invalid links count too. Change with `VISITOR_LIMIT` and `VISITOR_WINDOW_MINUTES` |
 | Daily limit for the whole app | 20 HarvestAPI calls, shared by everyone. Cached profiles do not count. Change with `DAILY_LIMIT` |
 
 All three are in memory, so they reset when the server restarts or sleeps.

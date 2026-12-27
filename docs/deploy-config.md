@@ -41,6 +41,10 @@ Set these in the Render dashboard, never in the repository.
 
 Render sets `PORT` itself.
 
+## Visitor IP
+
+Render is behind Cloudflare, which puts the visitor's IP in the `CF-Connecting-IP` header. The visitor limit uses that header, so we do not need to know how many proxies Render has.
+
 ## Limits of the free plan
 
 - The service sleeps after 15 minutes without visitors. Waking up takes about one minute.

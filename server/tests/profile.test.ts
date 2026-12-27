@@ -9,7 +9,7 @@ let app: Express;
 
 // "ip" pretends to be a different visitor.
 function getProfile(url: string, ip = "1.1.1.1") {
-  return request(app).get("/api/profile").query({ url }).set("X-Forwarded-For", ip);
+  return request(app).get("/api/profile").query({ url }).set("CF-Connecting-IP", ip);
 }
 
 function fakeAnna() {
@@ -115,6 +115,26 @@ describe("GET /api/profile", () => {
     expect(blocked.status).toBe(429);
     expect(blocked.body.error.code).toBe("RATE_LIMITED");
     expect(otherVisitor.status).toBe(200);
+  });
+
+  it("does not let a visitor avoid the limit with a fake X-Forwarded-For", async () => {
+    fakeFetch.mockImplementation(async () => fakeAnna());
+
+    for (let i = 0; i < 10; i++) {
+      await getProfile("linkedin.com/in/anna").set("X-Forwarded-For", `9.9.9.${i}`);
+    }
+    const blocked = await getProfile("linkedin.com/in/anna").set("X-Forwarded-For", "9.9.9.99");
+
+    expect(blocked.status).toBe(429);
+  });
+
+  it("still limits requests without the Cloudflare header", async () => {
+    for (let i = 0; i < 10; i++) {
+      await request(app).get("/api/profile");
+    }
+    const blocked = await request(app).get("/api/profile");
+
+    expect(blocked.status).toBe(429);
   });
 
   it("uses the visitor limit from the environment", async () => {
