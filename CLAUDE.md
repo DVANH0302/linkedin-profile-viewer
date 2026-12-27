@@ -12,7 +12,7 @@ This is a take-home project. The owner must be able to explain and change every 
 
 - `client/`: React, Vite, TypeScript, Tailwind, shadcn/ui
 - `server/`: Express, TypeScript. No database. Cache and rate limit are in memory.
-- Tests: Vitest and Supertest
+- Tests: Vitest and Supertest for the server, Playwright (`client/e2e/`) for the page
 - CI: GitHub Actions. Hosting: one Render service, where Express also serves the built client.
 
 ## How we work
@@ -105,7 +105,7 @@ client/src/
 - The client only calls our own API. The Apify token stays on the server.
 - Automated tests always use fake responses. They must run without keys.
 - Real calls are allowed for manual checks. Say when you make one: the free plan allows 200 profiles in total.
-- Never commit real profile data. Use invented people in tests.
+- Never commit real profile data. The only exception is the owner's own profile in the README screenshot. Use invented people in tests.
 
 ## Secrets
 
