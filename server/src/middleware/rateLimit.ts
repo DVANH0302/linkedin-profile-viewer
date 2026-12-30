@@ -16,6 +16,12 @@ export const visitorLimit = rateLimit({
 });
 
 function getVisitorKey(req: Request) {
+  // TEMPORARY: remove after checking. IP addresses are personal data.
+  console.log("IP check:", {
+    reqIp: req.ip,
+    cfConnectingIp: req.get("CF-Connecting-IP"),
+  });
+
   // Render is behind Cloudflare, which puts the visitor's IP in this header.
   // On our own computer there is no Cloudflare, so we use the connection's IP.
   const ip = req.get("CF-Connecting-IP") ?? req.ip ?? "";
